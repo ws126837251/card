@@ -4,7 +4,7 @@
 
 - 发送短信 NUMBER 到 521 查询号码，或在手机的 SIM 卡设置中查看。
 
-<img width="750" height="383" alt="f2db1ed0677cb2f5e2dd570005053838" src="https://github.com/user-attachments/assets/263bd757-6e3f-4de9-bd11-5aaa105bedd2" />
+<img width="750" height="383" alt="image" src="https://github.com/user-attachments/assets/e85f51a1-0ec6-4ed2-a417-b72c9e14a647" />
 
 # 二、插卡并等待联网
 
@@ -16,29 +16,27 @@
 
 输入手机号，获取并填写短信验证码。
 
-<img width="478" height="332" alt="Image" src="https://github.com/user-attachments/assets/e75fe8e5-8358-425d-9022-1d53d3313121" />
+<img width="1406" height="410" alt="image" src="https://github.com/user-attachments/assets/0630aafe-26c1-4e93-817d-16de5ba67791" />
 
 按页面提示选择预付费（Prepay）方案并完成激活。
 
-<img width="345" height="67" alt="Image" src="https://github.com/user-attachments/assets/3002d826-4645-406f-a4c9-00fb732b04d4" />
+<img width="2330" height="877" alt="image" src="https://github.com/user-attachments/assets/b1e5b80a-9164-4d1c-b05b-5424cc5a6cff" />
 
-<img width="272" height="618" alt="Image" src="https://github.com/user-attachments/assets/13adaaea-e718-44d9-9cb0-13c07385ccc6" />
-
-<img width="645" height="517" alt="Image" src="https://github.com/user-attachments/assets/543c8250-2fd6-4a30-a134-93cdcb31f58c" />
+<img width="2978" height="772" alt="image" src="https://github.com/user-attachments/assets/6233ba00-1dc1-4b86-932b-7f4bd8a0fb30" />
 
 # 四、注册并绑定 One NZ 账户
 
-<img width="750" height="262" alt="03a27ad3d1802886a389a4600d59c790" src="https://github.com/user-attachments/assets/c6ac5ee4-7164-456f-bf17-97ca061ad6b7" />
+<img width="750" height="262" alt="image" src="https://github.com/user-attachments/assets/25633c3e-9cf0-4f8c-9e34-afc3d0a18e78" />
 
 - 注册账户后可以查看余额、用量和号码有效期。
 
 1. 进入 One NZ App，验证邮箱登录，并添加手机号获取验证码。
 
-<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/6a01438c-1e58-44ef-a250-c34f4df498ef" />
+<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/64e7399d-8731-4cad-8bed-34b1b295fa0f" />
 
 2. 收取验证码绑定，进入APP页面。
 
-<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/40242787-b7d2-4ebb-926f-d74c73468bd4" />
+<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/2672b693-66fd-4835-be25-5bb614782648" />
 
 3.  激活后检查
 
@@ -50,13 +48,13 @@
 
 - 卡本身单有效期，建议首充一次，防止运营商改规则
 
-<img width="750" height="1334" alt="da9994197e2824d042041fa5cd472117" src="https://github.com/user-attachments/assets/ef8015c7-72ea-4296-8237-5a80251f2e02" />
+<img width="750" height="1334" alt="image" src="https://github.com/user-attachments/assets/d0b624b1-f80a-4c1f-8249-2216b51091b2" />
 
 # 五、 如何充话费
 
 ### 测试不限制任何卡，即国内外VISA和万事达，U卡，都可以
 
-<img width="3072" height="1334" alt="image" src="https://github.com/user-attachments/assets/313fddec-ecc0-45c3-8ab6-05e3bc232e0f" />
+<img width="3072" height="1334" alt="image" src="https://github.com/user-attachments/assets/33d2f9c4-7ebb-49ef-a4da-9726842b2c9f" />
 
 # 六、 实体卡转esim
 
@@ -64,11 +62,11 @@
 
 1. 打开蜂窝网络滑道最底部有显示，直接点击切换
 
-<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/475ce3f1-7ada-4561-b998-d9b3230a36e8" />
+<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/4f761896-4cea-4c06-932a-bc230e919d7d" />
 
 2. 切换成功之后原实体卡已失效，拔出来切到esim即可
 
-<img width="1524" height="1334" alt="image" src="https://github.com/user-attachments/assets/5b2e685f-9655-4223-89a3-9f25f72fc7f2" />
+<img width="1524" height="1334" alt="image" src="https://github.com/user-attachments/assets/f59c7af9-28ce-4685-a6de-6681921c6cca" />
 
 # 七、 资费
 
