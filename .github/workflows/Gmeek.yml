@@ -8,6 +8,7 @@ on:
       - ".github/workflows/Gmeek.yml"
       - "scripts/render-categories.py"
       - "scripts/optimize-post-images.py"
+      - "scripts/enable-unlimited-pins.py"
   issues:
     types: [opened, edited, labeled, unlabeled]
   label:
@@ -77,6 +78,9 @@ jobs:
           else
             git checkout "$GMEEK_VERSION"
           fi
+
+      - name: Enable unlimited article pins
+        run: python scripts/enable-unlimited-pins.py /opt/Gmeek/Gmeek.py
 
       - name: Install Python dependencies
         run: |
