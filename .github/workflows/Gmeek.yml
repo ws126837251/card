@@ -106,6 +106,7 @@ jobs:
       - name: Customize generated homepage
         run: |
           python <<'PY'
+          import json
           import re
           from collections import defaultdict
           from pathlib import Path
@@ -212,6 +213,10 @@ jobs:
           def process_homepage(html_file):
               html = html_file.read_text(encoding="utf-8")
               soup = BeautifulSoup(html, "html.parser")
+              posts = json.loads(
+                  (DOCS_DIR.parent / "blogBase.json").read_text(encoding="utf-8")
+              )["postListJson"]
+              posts_by_url = {post["postUrl"]: post for post in posts.values()}
 
               changed = False
 
@@ -260,11 +265,15 @@ jobs:
                       continue
 
                   date_label = find_date_label(text_node, row)
+                  post = posts_by_url.get(row.get("href"))
+                  if post is None:
+                      raise RuntimeError(f"首页文章未匹配到生成数据：{row.get('href')}")
 
                   articles.append({
                       "date": date_value,
                       "row": row,
-                      "date_label": date_label
+                      "date_label": date_label,
+                      "post": post
                   })
 
               if not articles:
@@ -301,9 +310,21 @@ jobs:
               changed = True
 
               # ---------------------------------------------------------
-              # 4. 按日期从早到晚排序
+              # 4. 原生置顶优先，自定义置顶其次，普通文章按日期从早到晚
               # ---------------------------------------------------------
               groups = defaultdict(list)
+
+              def article_sort_key(item):
+                  post = item["post"]
+                  if post.get("nativePinned"):
+                      group = 0
+                  elif post.get("top"):
+                      group = 1
+                  else:
+                      return (2, item["date"], item["original_index"])
+
+                  order = post.get("pinOrder", float("inf"))
+                  return (group, order, -post["createdAt"], item["original_index"])
 
               for original_index, article in enumerate(articles):
                   parent = article["row"].parent
@@ -317,13 +338,7 @@ jobs:
               for group in groups.values():
                   parent = group[0]["parent"]
 
-                  # 同一天的文章保持原来的相对顺序
-                  group.sort(
-                      key=lambda item: (
-                          item["date"],
-                          item["original_index"]
-                      )
-                  )
+                  group.sort(key=article_sort_key)
 
                   # 记录第一个文章行原来的位置
                   first_row = min(
@@ -339,7 +354,7 @@ jobs:
                   for item in group:
                       item["row"].extract()
 
-                  # 再按日期从早到晚放回原位置
+                  # 按置顶优先级和日期放回原位置
                   for item in group:
                       marker.insert_before(item["row"])
 
@@ -436,6 +451,7 @@ jobs:
       - name: Verify customized homepage
         run: |
           python <<'PY'
+          import json
           import re
           from pathlib import Path
 
@@ -459,6 +475,33 @@ jobs:
               raise RuntimeError(
                   "首页仍然存在日期标签：" + ", ".join(remaining_dates[:10])
               )
+
+          posts = json.loads(
+              Path("/opt/Gmeek/blogBase.json").read_text(encoding="utf-8")
+          )["postListJson"]
+          posts_by_url = {post["postUrl"]: post for post in posts.values()}
+          article_urls = [
+              row["href"] for row in soup.select(".SideNav-item[href^='post/']")
+          ]
+          if any(url not in posts_by_url for url in article_urls):
+              raise RuntimeError("首页文章与生成数据不匹配")
+
+          def order_key(indexed_url):
+              index, url = indexed_url
+              post = posts_by_url[url]
+              if post.get("nativePinned"):
+                  group = 0
+              elif post.get("top"):
+                  group = 1
+              else:
+                  return (2, post["createdDate"], index)
+              return (group, post.get("pinOrder", float("inf")), -post["createdAt"], index)
+
+          expected_urls = [
+              url for _, url in sorted(enumerate(article_urls), key=order_key)
+          ]
+          if article_urls != expected_urls:
+              raise RuntimeError("首页文章顺序不符合置顶优先级与日期规则")
 
           tag_file = Path("/opt/Gmeek/docs/tag.html")
           tag_html = tag_file.read_text(encoding="utf-8")
@@ -488,6 +531,7 @@ jobs:
                   rss_links.append(link.get("href"))
 
           print("首页日期标签已全部删除")
+          print("首页文章顺序已验证")
           print("CUSTOMIZE_VERIFIED")
           PY
 
