@@ -7,7 +7,8 @@ from pathlib import Path
 ANCHOR = '            if "timestamp" in postConfig:\n'
 SORT_ANCHOR = '        self.blogBase["postListJson"]=dict(sorted(self.blogBase["postListJson"].items(),key=lambda x:(x[1]["top"],x[1]["createdAt"]),reverse=True))#使列表由时间排序\n'
 EXPORT_ANCHOR = '    del blog.blogBase["postListJson"][i]["top"]\n'
-PIN_OVERRIDE = '''            for pin_marker in re.findall(
+PIN_OVERRIDE = '''            self.blogBase[listJsonName][postNum]["nativePinned"] = self.blogBase[listJsonName][postNum]["top"]
+            for pin_marker in re.findall(
                 r'(?m)^<!--[ \\t]*##([^\\r\\n]*?)##[ \\t]*-->[ \\t]*$', issue.body or ''
             ):
                 try:
@@ -17,17 +18,21 @@ PIN_OVERRIDE = '''            for pin_marker in re.findall(
                 if not isinstance(pin_config, dict):
                     continue
                 if type(pin_config.get("top")) is int and pin_config["top"] in (0, 1):
-                    self.blogBase[listJsonName][postNum]["top"] = pin_config["top"]
+                    self.blogBase[listJsonName][postNum]["top"] = max(
+                        self.blogBase[listJsonName][postNum]["nativePinned"], pin_config["top"]
+                    )
                 if type(pin_config.get("order")) is int and pin_config["order"] > 0:
                     self.blogBase[listJsonName][postNum]["pinOrder"] = pin_config["order"]
 '''
 PIN_SORT = '''        def pin_sort_key(item):
             post = item[1]
             order = post.get("pinOrder") if post["top"] else None
-            return (post["top"], order is not None, -order if order is not None else 0, post["createdAt"])
+            return (post.get("nativePinned", 0), post["top"], order is not None,
+                    -order if order is not None else 0, post["createdAt"])
         self.blogBase["postListJson"] = dict(sorted(self.blogBase["postListJson"].items(), key=pin_sort_key, reverse=True))
 '''
-EXPORT_STRIP = '    blog.blogBase["postListJson"][i].pop("pinOrder", None)\n'
+EXPORT_STRIP = ('    blog.blogBase["postListJson"][i].pop("pinOrder", None)\n'
+                '    blog.blogBase["postListJson"][i].pop("nativePinned", None)\n')
 
 
 def patch_source(source):
