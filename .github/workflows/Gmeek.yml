@@ -7,6 +7,7 @@ on:
       - "config.json"
       - ".github/workflows/Gmeek.yml"
       - "scripts/render-categories.py"
+      - "scripts/optimize-post-images.py"
   issues:
     types: [opened, edited, labeled, unlabeled]
   label:
@@ -69,6 +70,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r /opt/Gmeek/requirements.txt
           pip install beautifulsoup4
+          pip install "Pillow==10.4.0"
 
       - name: Generate HTML
         run: |
@@ -80,6 +82,9 @@ jobs:
             "${{ secrets.GITHUB_TOKEN }}" \
             "${{ github.repository }}" \
             --issue_number '${{ github.event.issue.number }}'
+
+      - name: Optimize post images
+        run: python scripts/optimize-post-images.py /opt/Gmeek/docs "${{ github.workspace }}/docs/post-images"
 
       - name: Customize generated homepage
         run: |
