@@ -12,7 +12,10 @@ from PIL import Image, ImageOps
 
 
 IMAGE_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+BODY_OPEN = re.compile(r"<body\b[^>]*>", re.IGNORECASE)
+BODY_CLOSE = re.compile(r"</body\s*>", re.IGNORECASE)
 SOURCE_ATTR = re.compile(r"\bsrc\s*=\s*(['\"])(.*?)\1", re.IGNORECASE | re.DOTALL)
+LOCAL_IMAGE = re.compile(r"\.\./post-images/([0-9a-fA-F-]{36})\.webp")
 ATTACHMENT = re.compile(
     r"https://github\.com/user-attachments/assets/([0-9a-fA-F-]{36})$"
 )
@@ -68,6 +71,7 @@ def main(docs_dir, cache_dir):
     output_dir = docs_dir / "post-images"
     output_dir.mkdir(exist_ok=True)
     optimized = set()
+    referenced = set()
     source_bytes = 0
     output_bytes = 0
     references = 0
@@ -100,6 +104,11 @@ def main(docs_dir, cache_dir):
 
     for page in pages:
         html = page.read_text(encoding="utf-8")
+        body_open = BODY_OPEN.search(html)
+        body_close = BODY_CLOSE.search(html, body_open.end() if body_open else 0)
+        if body_open is None or body_close is None:
+            raise ValueError("post page is missing a body: {}".format(page))
+        body = html[body_open.end() : body_close.start()]
         image_index = 0
 
         def replace_tag(match):
@@ -122,12 +131,24 @@ def main(docs_dir, cache_dir):
             references += 1
             return tag
 
-        updated = IMAGE_TAG.sub(replace_tag, html)
+        updated_body = IMAGE_TAG.sub(replace_tag, body)
+        referenced.update(match.group(1).lower() for match in LOCAL_IMAGE.finditer(updated_body))
+        updated = html[: body_open.end()] + updated_body + html[body_close.start() :]
         if updated != html:
             page.write_text(updated, encoding="utf-8")
 
+    for asset_id in referenced:
+        target = output_dir / (asset_id + ".webp")
+        if not target.is_file():
+            cached = cache_dir / target.name
+            if not cached.is_file():
+                raise FileNotFoundError("referenced image is missing: {}".format(target))
+            shutil.copyfile(cached, target)
+        with Image.open(target) as image:
+            image.verify()
+
     for stale in output_dir.glob("*.webp"):
-        if stale.stem not in optimized:
+        if stale.stem not in referenced:
             stale.unlink()
 
     print(
