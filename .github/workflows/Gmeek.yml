@@ -16,6 +16,10 @@ on:
   schedule:
     - cron: "0 16 * * *"
 
+concurrency:
+  group: card-guide-publish
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Generate blog
@@ -98,7 +102,7 @@ jobs:
           python Gmeek.py \
             "${{ secrets.GITHUB_TOKEN }}" \
             "${{ github.repository }}" \
-            --issue_number '${{ github.event.issue.number }}'
+            --issue_number 0
 
       - name: Optimize post images
         run: python scripts/optimize-post-images.py /opt/Gmeek/docs "${{ github.workspace }}/docs/post-images"
@@ -310,7 +314,7 @@ jobs:
               changed = True
 
               # ---------------------------------------------------------
-              # 4. 原生置顶优先，自定义置顶其次，普通文章按日期从早到晚
+              # 4. 原生置顶优先，自定义置顶其次；各组按 order 排列
               # ---------------------------------------------------------
               groups = defaultdict(list)
 
@@ -321,7 +325,8 @@ jobs:
                   elif post.get("top"):
                       group = 1
                   else:
-                      return (2, item["date"], item["original_index"])
+                      return (2, post.get("pinOrder", float("inf")),
+                              item["date"], item["original_index"])
 
                   order = post.get("pinOrder", float("inf"))
                   return (group, order, -post["createdAt"], item["original_index"])
@@ -494,14 +499,15 @@ jobs:
               elif post.get("top"):
                   group = 1
               else:
-                  return (2, post["createdDate"], index)
+                  return (2, post.get("pinOrder", float("inf")),
+                          post["createdDate"], index)
               return (group, post.get("pinOrder", float("inf")), -post["createdAt"], index)
 
           expected_urls = [
               url for _, url in sorted(enumerate(article_urls), key=order_key)
           ]
           if article_urls != expected_urls:
-              raise RuntimeError("首页文章顺序不符合置顶优先级与日期规则")
+              raise RuntimeError("首页文章顺序不符合置顶优先级与 order 规则")
 
           tag_file = Path("/opt/Gmeek/docs/tag.html")
           tag_html = tag_file.read_text(encoding="utf-8")

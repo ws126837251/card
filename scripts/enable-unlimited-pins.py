@@ -26,7 +26,7 @@ PIN_OVERRIDE = '''            self.blogBase[listJsonName][postNum]["nativePinned
 '''
 PIN_SORT = '''        def pin_sort_key(item):
             post = item[1]
-            order = post.get("pinOrder") if post["top"] else None
+            order = post.get("pinOrder")
             return (post.get("nativePinned", 0), post["top"], order is not None,
                     -order if order is not None else 0, post["createdAt"])
         self.blogBase["postListJson"] = dict(sorted(self.blogBase["postListJson"].items(), key=pin_sort_key, reverse=True))
