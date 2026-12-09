@@ -44,3 +44,15 @@
     成功，回到主页，点击eturn to home
 
 <img width="2298" height="1334" alt="de19251fb69a1d80d0c1538b38ee7661" src="https://github.com/user-attachments/assets/a96d4e68-7b08-4566-8523-5bf04b2a58ff" />
+
+# 五、实体卡转esim
+
+
+<img width="2298" height="1334" alt="1f144183f1d2b882f5e420d44c9747a5" src="https://github.com/user-attachments/assets/7099410f-31bc-456f-b827-82084068109d" />
+
+<img width="3072" height="1334" alt="9698532c42c67c86804fa33300d82358" src="https://github.com/user-attachments/assets/3b0bd67b-b742-4bbd-b1dd-0281e00954ae" />
+
+
+- 如果提示报错（图一）就是在冷却期内，等待冷却期或者联系客服
+
+<img width="3072" height="1334" alt="171d31cf0e6cd768db573fe902150280" src="https://github.com/user-attachments/assets/ded187f2-4c76-4dfd-b57a-e5fdf399ebc6" />
