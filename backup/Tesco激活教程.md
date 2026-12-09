@@ -33,7 +33,18 @@
 
 <img width="2298" height="1334" alt="72364dd67b9046c6307e8c4fb46f10cd" src="https://github.com/user-attachments/assets/ab9c921a-e922-4305-b96d-cda22d628bb2" />
 
-# 四、如何携号转入Tesco
+# 四、如何充值
+
+<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/4855e271-fc4c-46da-aab9-d2eda156f4b9" />
+
+<img width="1524" height="1334" alt="image" src="https://github.com/user-attachments/assets/90f2fae8-97e6-4a77-b289-b17258d1335d" />
+
+- 已测试招商VISA信用卡，成功支付
+
+<img width="2298" height="1334" alt="image" src="https://github.com/user-attachments/assets/8c5c091d-87dc-48df-853c-74b6e9cc2a0c" />
+
+
+# 五、如何携号转入Tesco
 
 1. 按图示点击，输入原号码和PAC
 
@@ -45,7 +56,7 @@
 
 <img width="2298" height="1334" alt="de19251fb69a1d80d0c1538b38ee7661" src="https://github.com/user-attachments/assets/a96d4e68-7b08-4566-8523-5bf04b2a58ff" />
 
-# 五、实体卡转esim
+# 六、实体卡转esim
 
 
 <img width="2298" height="1334" alt="1f144183f1d2b882f5e420d44c9747a5" src="https://github.com/user-attachments/assets/7099410f-31bc-456f-b827-82084068109d" />
