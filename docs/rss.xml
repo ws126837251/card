@@ -1,26 +1,26 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>卡圈情报站</title><link>https://blog.wufeng.de/card</link><description>教程补充·薅羊毛</description><copyright>卡圈情报站</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://cdn.nodeimage.com/i/j3CEACe0uyNKI9YjgDBInZsllW5VDviU.webp</url><title>avatar</title><link>https://blog.wufeng.de/card</link></image><lastBuildDate>Tue, 22 Dec 2026 02:26:37 +0000</lastBuildDate><managingEditor>卡圈情报站</managingEditor><ttl>60</ttl><webMaster>卡圈情报站</webMaster><item><title>选择困难症一图流介绍</title><link>https://blog.wufeng.de/card/post/xuan-ze-kun-nan-zheng-yi-tu-liu-jie-shao.html</link><description>&lt;!-- ##{'top':0,'order':1}## --&gt;
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>卡圈情报站</title><link>https://blog.wufeng.de/card</link><description>教程补充·薅羊毛</description><copyright>卡圈情报站</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://cdn.nodeimage.com/i/j3CEACe0uyNKI9YjgDBInZsllW5VDviU.webp</url><title>avatar</title><link>https://blog.wufeng.de/card</link></image><lastBuildDate>Thu, 24 Dec 2026 06:57:01 +0000</lastBuildDate><managingEditor>卡圈情报站</managingEditor><ttl>60</ttl><webMaster>卡圈情报站</webMaster><item><title>选择困难症一图流介绍</title><link>https://blog.wufeng.de/card/post/xuan-ze-kun-nan-zheng-yi-tu-liu-jie-shao.html</link><description>&lt;!-- ##{'top':0,'order':1}## --&gt;
 ## 保号卡
 
 | 国家 | 名称 | 漫游短信 | 漫游通话 | 漫游流量 | 保号 | 优点 | 缺点 | 激活难度 | 转eSIM |
 |---|---|---|---|---|---|---|---|---|---|
-| 英国 | [Giffgaff](https://wufeng.de/products/giffgaff) | 发 £0.30/条 | 接/打 £1/分钟 | £0.20/MB | 180天内余额变动 | 无月租 | 海外长期用有断号风险 | ★★☆☆☆ | ✓ 可转 |
-| 英国 | [Tesco](https://wufeng.de/products/Tesco) | 发 £0.40/条 | 漫游无法接/打 | £5/MB | 180天不用断号 | 无月租 | 无法通话 | ★★★☆☆ | ✓ 可转 |
-| 英国 | [Lebara](https://wufeng.de/products/LEB-1) | 发 £0.49/条 | 接/打 £0.49/分钟 | £0.10/M | 90天内付费活动 | 无月租 | 激活难度地狱级 | ★★★★★ | ✗ 不能用 |
-| 新西兰 | [One NZ](https://wufeng.de/products/one%20nz) | 发 NZ$0.92/条 | 接 NZ$1.15/分钟，打 NZ$3.21/分钟 | NZ$11.50/MB | 充值延期一年 | 无月租 | 单卡较贵 | ★★☆☆☆ | ✓ 可转 |
-| 菲律宾 | [Smart](https://wufeng.de/products/Smart%20Sim) | 发 PHP 20/条 | 接 PHP 46.45/分钟，打 PHP 176.31/分钟 | 无 | 充值保号一年 | 无月租 | 需护照实名 | ★★★★☆ | ✗ 不建议 |
-| 印度尼西亚 | [Telkomsel](https://wufeng.de/products/Telkomsel%20Sim) | 发 Rp7,000/条 | 接 Rp17,500/分钟，打 Rp15,000/分钟 | Rp6,000/MB | 充值延期360天可叠加 | 无月租 | 比较冷门 | ★★☆☆☆ | ✓ 需实名 |
-| 中国香港 | [711-CSL](https://wufeng.de/products/711-CSL) | 发 HK$3/条 | 接/打 HK$3/分钟 | 无 | 充值延期一年 | 无月租 | 无 | ★☆☆☆☆ | ✗ 不能 |
-| 中国香港 | [HaHa](https://wufeng.de/products/HaHa%20Sim) | 收免费，发 HK$3.5/条 | 接 HK$8/分钟，打 HK$6/分钟 | 无 | 充值保号一年 | 无月租 | 无 | ★☆☆☆☆ | ✗  不能 |
-| 中国香港 | [吱游卡](https://wufeng.de/products/zhiyou-card) | 发 HK$3.5/条 | 接 HK$8/分钟，打 HK$6/分钟 | 无 | 充值保号一年 | 无月租 | 无 | ★★☆☆☆ | ✗ 不能 |
+| 英国 | [Giffgaff](https://wufeng.de/wufeng-theme/products/Giffgaff-Sim) | 发 £0.30/条 | 接/打 £1/分钟 | £0.20/MB | 180天内余额变动 | 无月租 | 海外长期用有断号风险 | ★★☆☆☆ | ✓ 可转 |
+| 英国 | [Tesco](https://wufeng.de/wufeng-theme/products/Tesco-Sim) | 发 £0.40/条 | 漫游无法接/打 | £5/MB | 180天内余额变动 | 无月租 | 无法通话 | ★★★☆☆ | ✓ 可转 |
+| 英国 | [Lebara](https://wufeng.de/wufeng-theme/products/Lebara-Sim) | 发 £0.49/条 | 接/打 £0.49/分钟 | £0.10/M | 90天内付费活动 | 无月租 | Wificall激活 | ★★★★★ | ✗ 不能用 |
+| 新西兰 | [One NZ](https://wufeng.de/wufeng-theme/products/OneNZ-Sim) | 发 NZ$0.92/条 | 接 NZ$1.15/分钟，打 NZ$3.21/分钟 | NZ$11.50/MB | 充值延期一年 | 无月租 | 单卡较贵 | ★★☆☆☆ | ✓ 可转 |
+| 菲律宾 | [Smart](https://wufeng.de/wufeng-theme/products/Smart-Sim) | 发 PHP 20/条 | 接 PHP 46.45/分钟，打 PHP 176.31/分钟 | 无 | 充值保号一年 | 无月租 | 需护照实名 | ★★★★☆ | ✗ 不建议 |
+| 印度尼西亚 | [Telkomsel](https://wufeng.de/wufeng-theme/products/Telkomsel-Sim) | 发 Rp7,000/条 | 接 Rp17,500/分钟，打 Rp15,000/分钟 | Rp6,000/MB | 充值延长360天可叠加 | 无月租 | 比较冷门 | ★★☆☆☆ | ✓ 需实名 |
+| 中国香港 | [711-CSL](https://wufeng.de/wufeng-theme/products/711CSL) | 发 HK$3/条 | 接/打 HK$3/分钟 | 无 | 充值延期一年 | 无月租 | 无 | ★☆☆☆☆ | ✗ 不能 |
+| 中国香港 | [HaHa](https://wufeng.de/wufeng-theme/products/HaHa-Sim) | 收免费，发 HK$3.5/条 | 接 HK$8/分钟，打 HK$6/分钟 | 无 | 充值保号一年 | 无月租 | 无 | ★☆☆☆☆ | ✗  不能 |
+| 中国香港 | [吱游卡](https://wufeng.de/wufeng-theme/products/Monkey) | 发 HK$3.5/条 | 接 HK$8/分钟，打 HK$6/分钟 | 无 | 充值保号一年 | 无月租 | 无 | ★★☆☆☆ | ✗ 不能 |
 
 ## 数据卡
 
 | 国家 | 名称 | 漫游短信 | 漫游通话 | 漫游流量 | 保号 | 优点 | 缺点 | 激活难度 | eSIM |
 |---|---|---|---|---|---|---|---|---|---|
-| 中国香港 | [Lucky2](https://wufeng.de/products/Lucky2) | 无 | 无 | 含 40GB/80GB | 365天到期 | 365 天,指定高速流量，超量512k限速无限流量 | 无号码，不能收短信 | ★☆☆☆☆ | ✓ 有 eSIM 版 |
+| 中国香港 | [Lucky2](https://wufeng.de/wufeng-theme/products/Lucky2-Sim) | 无 | 无 | 含 40GB/80GB | 365天到期 | 365 天,指定高速流量，超量512k限速无限流量 | 无号码，不能收短信 | ★☆☆☆☆ | ✓ 有 eSIM 版 |
 | 英国 | [英国流量卡](https://wufeng.de/products/UK-SIM) | 仅收 | 无 | 45GB | 180天到期 | 45GB / 180 天 | 有效期只有180天 | ★☆☆☆☆ | ✗  不能 |
-| 日本 | [Rakuten](https://wufeng.de/products/Rakuten%20mobile-SIM) | 仅收 | 无 | 漫游每月 1GB | 未写明 | 日本号 | 数据 eSIM | ★☆☆☆☆ | ✓ 本身 eSIM |
+| 日本 | [Rakuten](https://wufeng.de/wufeng-theme/products/Rakuten-Sim) | 仅收 | 无 | 漫游每月 1GB | 续费制 | 日本号 | 仅能收短信 | ★☆☆☆☆ | ✓ 本身 eSIM |
 
 ## 激活难度星级说明
 
