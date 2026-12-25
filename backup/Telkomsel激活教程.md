@@ -31,6 +31,10 @@
 
 <img width="750" height="1334" alt="image" src="https://github.com/user-attachments/assets/e633324b-fef3-4022-9006-8427d46e7e00" />
 
+6. TG正常收码。
+
+<img width="828" height="464" alt="image" src="https://github.com/user-attachments/assets/465d4faf-5890-49b2-b869-125c1f1cdf77" />
+
 # 四、如何续费？
 
 1. 购买专门的续费套餐（无任何流量通话）
